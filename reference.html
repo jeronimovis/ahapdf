@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>aha!pdf for online classes</title>
+<meta name="description" content="A free PDF reader for teachers who share their screen: a large pointing hand, a magnifying glass, a torch and a red pen, right on the page.">
+<link rel="icon" href="assets/logo/favicon.ico" sizes="any">
+<link rel="icon" href="assets/logo/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/logo/icon-180.png">
+<link rel="preload" href="assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('aha.reference')||'light'}catch{}</script>
+<style>
+@font-face{font-family:Newsreader;src:url(assets/fonts/newsreader.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:Kalam;src:url(assets/fonts/kalam.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{color-scheme:light;--bg:#fff;--ink:#14171c;--soft:#545b67;--rule:#d3d7dd;--mark:#ffe14d;--hero:#ffe14d;--band:#e4e9f2;--link:#1546e0;--red:#c8261d;--key:#fff}
+:root[data-theme=dark]{color-scheme:dark;--bg:#16181c;--ink:#eceef1;--soft:#a9b0bc;--rule:#3b404a;--hero:#1e2127;--band:#39404c;--link:#8fabff;--red:#ff9b92;--key:#24272d}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 20px/1.5 Newsreader,Georgia,serif;font-variant-numeric:lining-nums;overflow-x:clip}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}ul,ol{list-style:none}
+h1,h2{font-weight:500;letter-spacing:-.03em;line-height:1;text-wrap:balance}h2{font-size:clamp(42px,6vw,88px)}
+h3{font-weight:600;font-size:27px;line-height:1.15;letter-spacing:-.01em}p{text-wrap:pretty}
+a{color:var(--link);text-underline-offset:.16em}img,video{display:block;max-width:100%;height:auto}
+.in{max-width:1320px;margin:auto;padding-inline:max(4vw,18px)}section{padding-block:clamp(64px,8.500vw,136px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:8px 24px;border:1.5px solid var(--ink);border-radius:4px;background:none;color:var(--ink);font:600 20px/1.2 Newsreader,Georgia,serif;text-decoration:none;cursor:pointer}
+.btn:hover,.btn.main{background:var(--ink);color:var(--bg)}.btn.main:hover{background:#1546e0;border-color:#1546e0;color:#fff}.row{display:flex;flex-wrap:wrap;gap:12px}
+:focus-visible{outline:3px solid #2f7de1;outline-offset:3px}
+kbd{display:inline-block;min-width:1.9em;padding:.2em .5em .1em;border:1.5px solid currentColor;border-bottom-width:4px;border-radius:6px;background:var(--key);color:var(--ink);font:600 .86em/1.35 Newsreader,Georgia,serif;text-align:center;white-space:nowrap}
+.keys{display:flex;gap:9px;margin-bottom:24px;font-size:34px}.keys kbd{border-radius:9px;border-width:2px 2px 6px}
+
+header .in{display:flex;align-items:center;gap:8px 28px;padding-block:20px}header .logo{margin-right:auto}header .logo img{width:180px}header a{color:var(--ink);text-decoration:none}header a:hover{text-decoration:underline}
+#theme{width:46px;height:46px;border:1.5px solid var(--ink);border-radius:50%;background:none;color:var(--ink);cursor:pointer;display:grid;place-items:center;padding:0}#theme svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+[data-theme=light] .dk,[data-theme=dark] .lt{display:none!important}
+
+#hero{position:relative;overflow:hidden;background:var(--hero);padding:0;min-height:min(860px,100svh);display:flex;flex-direction:column}
+#hero .say{flex:1;display:grid;align-content:center;width:100%;padding-block:22px clamp(28px,5svh,76px)}
+h1{font-size:clamp(64px,min(12.200vw,19.500svh),200px);line-height:.87;letter-spacing:-.05em}h1 span{display:block}h1 #aim{display:inline-block}
+[data-theme=dark] #aim{background:var(--mark);color:#14171c;padding:0 .05em .02em;margin-left:-.05em}
+#hero p{max-width:20.500em;margin:clamp(18px,3.600svh,44px) 0 clamp(18px,3svh,28px);font-size:clamp(20px,1.7vw,25px);line-height:1.4}#hero .row{position:relative;z-index:2}
+[data-theme=light] #hero .btn:not(.main):not(:hover){background:var(--mark)}[data-theme=light] #hero kbd{background:#fff}
+#paw{position:absolute;left:0;top:0;width:clamp(230px,min(25vw,38svh),430px);max-width:none;transform-origin:30% 2%;pointer-events:none;z-index:1;filter:drop-shadow(16px 20px 10px rgba(20,23,28,.3));will-change:transform}
+
+.film{position:relative}.film video{width:100%;aspect-ratio:8/5;background:#e9ebee;box-shadow:0 0 0 1px var(--rule),0 34px 60px -40px #0a1432}
+.film button{position:absolute;right:14px;bottom:14px;width:46px;height:46px;border:0;border-radius:50%;background:#14171c;color:#fff;cursor:pointer;display:grid;place-items:center}.film button svg{width:18px;height:18px;fill:currentColor}.film button .go,.film.off button .no{display:none}.film.off button .go{display:block}
+
+#hand .in{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:40px clamp(30px,4.500vw,76px);align-items:center;max-width:none;padding-right:0;padding-left:max(4vw,18px,calc((100vw - 1320px)/2 + 4vw))}
+#hand h2{font-size:clamp(42px,5vw,78px)}#hand p,.lead{font-size:clamp(20px,1.550vw,23px);line-height:1.45}#hand p{margin-top:22px}#hand .film video{box-shadow:0 0 0 1px var(--rule)}
+#click{margin-top:26px}
+
+#colours{background:var(--band);padding-bottom:0;overflow:hidden}#colours .top{display:grid;grid-template-columns:minmax(0,1.200fr) minmax(0,1fr);gap:24px 60px;align-items:end}
+.up{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(0px,2vw,34px);height:clamp(190px,30vw,470px);margin-top:clamp(36px,4vw,60px)}
+.up button{display:flex;align-items:flex-start;justify-content:center;border:0;padding:0;background:none;cursor:pointer;height:150%;transition:transform .45s cubic-bezier(.3,1.5,.5,1)}.up img{flex:none;width:min(124%,290px);max-width:none}.up button:nth-child(even){transform:translateY(9%)}.up button:hover{transform:translateY(-3%)}.up button:active{transform:translateY(4%);transition-duration:.06s}
+
+#glass .top{display:grid;grid-template-columns:minmax(0,1.350fr) minmax(0,1fr);gap:24px 70px;align-items:end;margin-bottom:clamp(30px,4vw,56px)}
+#torch{background:#0b0d11;color:#eef0f3;--key:#24272d;--ink:#eef0f3}#torch .in{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:40px clamp(30px,4.500vw,76px);align-items:end}#torch h2{font-size:clamp(42px,5vw,78px)}#torch p{margin-top:22px}#torch .film video{box-shadow:none;background:#14171c}
+#pen .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px clamp(26px,3.500vw,56px);margin-top:clamp(36px,5vw,68px)}#pen h3{display:flex;gap:14px;align-items:center;margin:26px 0 8px}#pen .fix{color:var(--red);font-family:Kalam,cursive;letter-spacing:-.02em;font-size:.92em}
+
+#other{border-top:1px solid var(--ink)}.pair{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,4.500fr) minmax(0,4.500fr);gap:20px clamp(18px,2.400vw,38px);align-items:start;padding-block:clamp(28px,3.200vw,48px);border-top:1px solid var(--rule)}
+.pair.head{padding-block:0 14px;border:0;margin-top:clamp(36px,5vw,64px);font-weight:600;font-size:23px}.pair.head b{font-weight:700;letter-spacing:-.02em}.pair.head b i{font-style:normal;background:#ffe14d;color:#14171c;padding:0 .08em}.pair p{margin-top:10px;font-size:19px;line-height:1.42;color:var(--soft)}
+.pair figure img{width:100%;box-shadow:0 0 0 1px var(--rule)}.pair figcaption{display:none}.phone{background:#0b0d11;border-radius:26px;padding:12px 44px;box-shadow:inset 0 0 0 3px #3b404a}.phone img{box-shadow:none!important}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(24px,3.500vw,56px);margin-top:clamp(30px,4vw,60px)}.facts div{padding:22px 0 26px;border-top:1px solid var(--ink)}.facts dt{font-weight:600;font-size:23px;line-height:1.2}.facts dd{margin-top:7px;font-size:19px;line-height:1.42;color:var(--soft)}
+
+#try{background:var(--band)}#try .lead{max-width:36em;margin:20px 0 30px}#try .row{margin-bottom:16px;gap:9px}#try .row .btn{min-height:48px;font-size:18px;padding:6px 16px;background:var(--key)}#try .row .btn[aria-pressed=true]{background:var(--mark);color:#14171c}
+#stage{position:relative;aspect-ratio:16/10;max-height:84vh;width:100%;background:#e9ebee;box-shadow:0 0 0 1px var(--rule)}#stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0}#stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}#stage .btn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#14171c;color:#fff;border-color:#14171c;min-height:66px;font-size:24px;padding:10px 34px;white-space:nowrap}#stage .btn:hover{background:#1546e0;border-color:#1546e0}
+#try .tools{display:none}#try.live .tools{display:flex}
+
+#class .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px clamp(24px,3.500vw,56px);margin-top:clamp(36px,5vw,64px);counter-reset:s}.steps li{border-top:4px solid var(--ink);padding-top:18px}.steps h3{margin-bottom:10px}
+#keys{margin-top:clamp(56px,7vw,110px);display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:24px clamp(18px,2.400vw,38px)}#keys h3{font-size:34px;font-weight:500}#keys dl{columns:2;column-gap:clamp(24px,3.500vw,56px)}#keys dl div{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid var(--rule);break-inside:avoid}#keys dd{display:flex;gap:6px;flex:none}
+
+#get{background:var(--hero)}#get .in{display:grid;grid-template-columns:minmax(0,1.100fr) minmax(0,1fr);gap:40px clamp(30px,6vw,110px);align-items:end}#get p{margin:22px 0 28px;max-width:28em}#get ol{counter-reset:n}#get li{counter-increment:n;display:grid;grid-template-columns:1.7em 1fr;padding:15px 0;border-top:1.5px solid var(--ink);font-size:22px;line-height:1.35}#get li::before{content:counter(n);font-weight:700}[data-theme=light] #get .btn:not(.main):not(:hover){background:var(--mark)}
+#know{padding-block:44px;font-size:18px;color:var(--soft)}#know .in{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px clamp(24px,3.500vw,56px)}#know b{color:var(--ink)}
+footer{border-top:1px solid var(--rule);padding-block:30px 50px;font-size:18px}footer .in{display:flex;flex-wrap:wrap;gap:8px 30px}footer span{margin-right:auto}
+
+@media (max-width:900px){header a:not(.logo){display:none}#hand .in,#colours .top,#glass .top,#torch .in,#pen .two,#keys,#get .in{grid-template-columns:minmax(0,1fr)}#hand .in{padding-right:0}#hand .txt{padding-right:18px}
+.pair{grid-template-columns:repeat(2,minmax(0,1fr))}.pair>div:first-child{grid-column:1/-1}.pair.head>div:first-child{display:none}.facts,#class .steps,#know .in{grid-template-columns:minmax(0,1fr)}.facts{gap:0}#stage{aspect-ratio:3/4}#hero{min-height:900px}#hero .say{align-content:start;padding-top:34px}}
+@media (max-width:620px){body{font-size:19px}.pair{grid-template-columns:minmax(0,1fr)}.pair.head{display:none}.pair figcaption{display:block;font-weight:600;margin-bottom:8px}#keys dl{columns:1}.phone{padding:10px 34px}.up{grid-template-columns:repeat(3,minmax(0,1fr));height:46vw}.up button:nth-child(n+4){display:none}#stage .btn{font-size:20px;padding:10px 22px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.up button{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<section id="hero">
+<header><div class="in"><a class="logo" href="index.html" aria-label="Open the aha!pdf reader"><img class="lt" src="assets/logo/logo-on-yellow.svg" alt="aha!pdf" width="180" height="42"><img class="dk" src="assets/logo/logo-dark.svg" alt="aha!pdf" width="180" height="42"></a><a href="#try">Try it</a><a href="#other">What is different</a><a href="#class">In class</a><a href="https://github.com/jeronimovis/ahapdf">GitHub</a><button id="theme" type="button" aria-label="Switch between light and dark"><svg class="lt" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.500 13.800A8.800 8.800 0 1 1 10.200 3.500a7 7 0 0 0 10.300 10.300z"/></svg><svg class="dk" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.200"/><path d="M12 2.500v2M12 19.500v2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M2.500 12h2M19.500 12h2M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/></svg></button></div></header>
+<div class="in say"><h1><span>They look</span> <span>where you</span> <span id="aim">point.</span></h1>
+<p>aha!pdf is a free PDF reader for teachers who share their screen. It puts a big hand, a magnifying glass, a torch and a red pen on the page.</p>
+<div class="row"><a class="btn main" href="index.html">Open the reader</a><a class="btn" href="assets/ahapdf-offline.zip" download>Download it for offline use</a></div></div>
+<img id="paw" src="assets/images/hand-big.webp" alt="" width="640" height="2700">
+</section>
+
+<section id="hand"><div class="in"><div class="txt"><div class="keys"><kbd>P</kbd><kbd>1</kbd></div><h2>The hand</h2>
+<p>Move the mouse and the hand glides over the page. Click and it taps the word, with a ring and a small knock your students can hear.</p>
+<p>Halfway through writing something? Hold <kbd>P</kbd> to point for a moment. Let go and your pen comes back.</p>
+<button class="btn" type="button" id="click">Hear the knock</button></div>
+<div class="film"><video src="assets/video/hand.mp4" poster="assets/images/hand.webp" muted loop playsinline preload="none" width="1600" height="1000" aria-label="A big blue hand moves over a reading page and taps a line of text, then a goldfish and a clock in the picture."></video></div></div></section>
+
+<section id="colours"><div class="in"><div class="top"><h2>Any volunteers?</h2><p class="lead">Two hands, six colours, any size. <kbd>Shift</kbd> <kbd>P</kbd> turns the hand over, and one button moves the stick to your left or your right.</p></div>
+<div class="up"><button type="button" aria-label="Blue hand"><img src="assets/images/up-blue.webp" alt="" width="300" height="760"></button><button type="button" aria-label="Red hand"><img src="assets/images/up-red.webp" alt="" width="300" height="760"></button><button type="button" aria-label="Yellow hand"><img src="assets/images/up-yellow.webp" alt="" width="300" height="760"></button><button type="button" aria-label="Green hand"><img src="assets/images/up-green.webp" alt="" width="300" height="760"></button><button type="button" aria-label="Pink hand"><img src="assets/images/up-pink.webp" alt="" width="300" height="760"></button><button type="button" aria-label="Black hand"><img src="assets/images/up-black.webp" alt="" width="300" height="760"></button></div></div></section>
+
+<section id="glass"><div class="in"><div class="top"><div><div class="keys"><kbd>P</kbd><kbd>3</kbd></div><h2>The magnifying glass</h2></div><p class="lead">Slide it over a caption, a map or a footnote. The print stays sharp, and the rest of the page stays where it was. Hold the mouse button down to go closer.</p></div>
+<div class="film"><video src="assets/video/glass.mp4" poster="assets/images/glass.webp" muted loop playsinline preload="none" width="1600" height="1000" aria-label="A magnifying glass slides over a picture of lost objects and makes the tiny labels readable. One says: One goldfish, alive. Answers to Gerald."></video></div></div></section>
+
+<section id="torch"><div class="in"><div class="film"><video src="assets/video/torch.mp4" poster="assets/images/torch.webp" muted loop playsinline preload="none" width="1600" height="1000" aria-label="The page goes dark. A torch lights one riddle, then moves down to its answer."></video></div><div><div class="keys"><kbd>P</kbd><kbd>4</kbd></div><h2>The torch</h2><p>Turn the lights off and show one question at a time. Ask it, wait, and move the light down to the answer.</p></div></div></section>
+
+<section id="pen"><div class="in"><h2>Write it while you <span class="fix">say it</span></h2><div class="two">
+<div><div class="film"><video src="assets/video/correct.mp4" poster="assets/images/correct.webp" muted loop playsinline preload="none" width="1600" height="1000" aria-label="A red line crosses out have lost and the word lost appears above it in handwriting. A missing word is added between two others."></video></div><h3><kbd>R</kbd>Correct in red</h3><p>Drag across the mistake and type the right word. It lands above the line, at the size of the print. Click between two words to add one that is missing.</p></div>
+<div><div class="film"><video src="assets/video/phonetics.mp4" poster="assets/images/phonetics.webp" muted loop playsinline preload="none" width="1600" height="1000" aria-label="Phonetic symbols are chosen from a panel to write the pronunciation of suitcase, through and thought next to the words."></video></div><h3><kbd>T</kbd>Write the pronunciation</h3><p>The Symbols button opens the phonetic alphabet. Pick the sounds, choose S, M, L or XL, and the transcription sits next to the word.</p></div></div></div></section>
+
+<section id="other"><div class="in"><h2>What is different</h2>
+<div class="pair head"><div></div><div>Most PDF readers</div><b><i>aha!</i>pdf</b></div>
+<div class="pair"><div><h3>Following along on a phone</h3><p>Many students join from a small screen. Try to find the arrow.</p></div><figure><figcaption>Most PDF readers</figcaption><div class="phone"><img src="assets/images/usual-arrow.webp" alt="The page on a phone. The mouse arrow over the goldfish is almost invisible." width="1069" height="668" loading="lazy"></div></figure><figure><figcaption>aha!pdf</figcaption><div class="phone"><img src="assets/images/aha-hand.webp" alt="The same page on a phone, with a big blue hand pointing at the goldfish." width="1069" height="668" loading="lazy"></div></figure></div>
+<div class="pair"><div><h3>Reading small print</h3><p>Zooming in moves everything, and your student has to find the place again. The glass enlarges one spot and leaves the page alone.</p></div><figure><figcaption>Most PDF readers</figcaption><img src="assets/images/usual-zoom.webp" alt="The page enlarged so much that the text and most of the picture are off the screen." width="1069" height="668" loading="lazy"></figure><figure><figcaption>aha!pdf</figcaption><img src="assets/images/aha-glass.webp" alt="The whole page is visible and a magnifying glass enlarges one label." width="1069" height="668" loading="lazy"></figure></div>
+<div class="pair"><div><h3>Correcting a sentence</h3><p>A comment opens in a box over the next exercise. The red word goes where a teacher would write it.</p></div><figure><figcaption>Most PDF readers</figcaption><img src="assets/images/usual-comment.webp" alt="A yellow comment box covers part of two sentences." width="920" height="574" loading="lazy"></figure><figure><figcaption>aha!pdf</figcaption><img src="assets/images/aha-correction.webp" alt="The words have lost are crossed out in red, with lost written above by hand." width="920" height="574" loading="lazy"></figure></div>
+<dl class="facts"><div><dt>Open the page and start</dt><dd>It is one web page. Drop a PDF on it and the lesson begins, with no account to create.</dd></div><div><dt>Your PDFs stay with you</dt><dd>The file opens on your own computer and is never uploaded.</dd></div><div><dt>It works offline</dt><dd>Keep a copy on your computer or a memory stick and open it anywhere.</dd></div><div><dt>The bars get out of the way</dt><dd>They slide off as you scroll down. Press <kbd>L</kbd> and the page fills the screen.</dd></div><div><dt>Your writing can change later</dt><dd>Open the saved PDF in aha!pdf next week and move, edit or delete what you wrote.</dd></div><div><dt>Free, with open code</dt><dd>Use it, share it with colleagues or change it. The MIT licence allows all three.</dd></div></dl></div></section>
+
+<section id="try"><div class="in"><h2>Try it here</h2><p class="lead">This is the whole reader with a short lesson open. Read the labels on the shelf with the magnifying glass.</p>
+<div class="row tools"><button class="btn" type="button" data-k="1">Blue hand</button><button class="btn" type="button" data-k="2">Green hand</button><button class="btn" type="button" data-k="3">Magnifying glass</button><button class="btn" type="button" data-k="4">Torch</button><button class="btn" type="button" data-k="r">Red pen</button><button class="btn" type="button" data-k="next">Next page</button></div>
+<div id="stage"><img src="assets/images/aha-glass.webp" alt="" loading="lazy"><button class="btn" type="button" id="load">Start the reader</button></div></div></section>
+
+<section id="class"><div class="in"><h2>In your next class</h2>
+<ol class="steps"><li><h3>Before: open and check</h3><p>Open the PDF, press <kbd>P</kbd> and choose your hand. aha!pdf remembers the hand, its colour and its size for next time.</p></li><li><h3>During: share and point</h3><p>Share the browser window or a part of your screen. The hand is drawn on the page, so it travels with it. In Zoom, tick <b>Share sound</b> if you want them to hear the knock.</p></li><li><h3>After: save and send</h3><p>Press <kbd>Ctrl</kbd> <kbd>S</kbd>, give the PDF a new name and send it. Your student gets the page with every correction on it.</p></li></ol>
+<div id="keys"><h3>Keys to remember</h3><dl>
+<div><dt>Pointer</dt><dd><kbd>P</kbd></dd></div><div><dt>Point for a moment</dt><dd>hold <kbd>P</kbd></dd></div><div><dt>Blue hand, green hand, glass, torch</dt><dd><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd><kbd>4</kbd></dd></div><div><dt>Turn the hand over</dt><dd><kbd>Shift</kbd><kbd>P</kbd></dd></div><div><dt>Correct in red</dt><dd><kbd>R</kbd></dd></div><div><dt>Type on the page</dt><dd><kbd>T</kbd></dd></div><div><dt>Highlight</dt><dd><kbd>U</kbd></dd></div><div><dt>Draw</dt><dd><kbd>D</kbd></dd></div><div><dt>Next or previous page</dt><dd><kbd>→</kbd><kbd>←</kbd></dd></div><div><dt>Fill the screen</dt><dd><kbd>L</kbd></dd></div><div><dt>Back to reading</dt><dd><kbd>Esc</kbd></dd></div><div><dt>Save</dt><dd><kbd>Ctrl</kbd><kbd>S</kbd></dd></div></dl></div></div></section>
+
+<section id="get"><div class="in"><div><h2>Keep a copy for the day the internet fails</h2><p class="lead">The zip has the reader and the practice lesson. It is 1.7 MB.</p><div class="row"><a class="btn main" href="assets/ahapdf-offline.zip" download>Download aha!pdf</a><a class="btn" href="index.html">Open it online</a></div></div>
+<ol><li>Unzip the file and put the folder somewhere easy to find.</li><li>Double-click ahapdf.html. It opens in your browser.</li><li>Drop a PDF on it.</li></ol></div></section>
+
+<section id="know"><div class="in"><p><b>Scanned pages.</b> You can point, write and correct on them. Searching and copying need a PDF with text inside.</p><p><b>Locked PDFs.</b> Some publishers lock their books. You can read them and point at them. Saving or exporting may ask for the owner’s password.</p><p><b>Browser.</b> Use an up-to-date one. It has been tested most in Chrome, on a computer.</p></div></section>
+</main>
+<footer><div class="in"><span>Made by <a href="https://jeronimov.org">Jerónimo Visñovezky</a>, English teacher</span><a href="https://github.com/jeronimovis/ahapdf">GitHub</a><a href="assets/licenses.txt">Credits and licences</a></div></footer>
+
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], root = document.documentElement;
+const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+$('#theme').onclick = () => { root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark'; try { localStorage.setItem('aha.reference', root.dataset.theme) } catch { } requestAnimationFrame(home) };
+
+/* the knock: the same one the reader makes */
+const TOC = [[649, 3.76, .908, 1.72], [822, 2.11, .571, -2.17], [1163, 6.87, .28, -.62], [851, 5.9, .235, -.4], [284, 7.11, .192, -1.71], [1059, 6.17, .099, -1.36], [494, 13.25, .078, 2.61], [245, 19.34, .048, 1.86]];
+let AC, wave;
+function knock() {
+  try {
+    AC ||= new (window.AudioContext || window.webkitAudioContext)(); AC.resume();
+    if (!wave) {
+      const r = AC.sampleRate, n = Math.round(r * .12), d = new Float32Array(n); let low = 0, mid = 0, soft = 0, peak = 0;
+      for (let i = 0; i < n; i++) { const t = i / r * 1000, x = Math.random() * 2 - 1; let v = 0; low += (x - low) * .07; mid += (x - mid) * .42; soft += (mid - soft) * .42; for (const m of TOC) v += m[2] * Math.exp(-t / m[1]) * Math.cos(2 * Math.PI * m[0] * t / 1000 + m[3]); v += soft * .3 * Math.exp(-t / 3) + soft * .014 * Math.exp(-t / 25) + low * .13 * Math.exp(-t / 50); d[i] = v * Math.min(1, t / .25) * Math.min(1, (120 - t) / 20); peak = Math.max(peak, Math.abs(d[i])) }
+      wave = AC.createBuffer(1, n, r); wave.getChannelData(0).set(d.map(v => v / peak));
+    }
+    const s = AC.createBufferSource(), g = AC.createGain(); s.buffer = wave; s.playbackRate.value = .96 + Math.random() * .08; g.gain.value = .55; s.connect(g).connect(AC.destination); s.start();
+  } catch { }
+}
+$('#click').onclick = knock; $$('.up button').forEach(b => b.onclick = knock);
+
+/* the big hand: rests under "point." and follows the mouse */
+const hero = $('#hero'), paw = $('#paw'), aim = $('#aim'); let tilt = -64, rest = { x: 0, y: 0 }, to = rest, x = 0, y = 0, vx = 0, vy = 0, press = 0, running = false, last = 0;
+function draw() { const w = paw.offsetWidth, a = tilt + (calm ? 0 : Math.max(-20, Math.min(20, vx * .012))); paw.style.transform = `translate(${x - w * .3}px,${y - w * 4.219 * .02}px) rotate(${a}deg) scale(${1 - press * .04})` }
+function tick(now) { const dt = Math.min((now - last) / 1000, .032); last = now; vx += ((to.x - x) * 160 - vx * 19) * dt; vy += ((to.y - y) * 160 - vy * 19) * dt; x += vx * dt; y += vy * dt; press *= .86; draw(); if (Math.abs(vx) + Math.abs(vy) + Math.abs(to.x - x) + Math.abs(to.y - y) + press * 9 > .3) requestAnimationFrame(tick); else running = false }
+const wake = () => { if (!running) { running = true; last = performance.now(); requestAnimationFrame(tick) } };
+function home() { const h = hero.getBoundingClientRect(), r = aim.getBoundingClientRect(), small = innerWidth < 900; tilt = small ? -30 : -64; rest = { x: r.right - h.left + r.width * (small ? -.3 : .05), y: small ? h.height - 260 : r.top - h.top + r.height * .6 }; to = rest; x = rest.x; y = rest.y; vx = vy = 0; draw() }
+if (!calm) { hero.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; const h = hero.getBoundingClientRect(); to = e.target.closest('a,button') ? rest : { x: e.clientX - h.left, y: e.clientY - h.top }; wake() }); hero.addEventListener('pointerleave', () => { to = rest; wake() }); hero.addEventListener('pointerdown', e => { if (e.target.closest('a,button')) return; press = 1; knock(); wake() }) }
+home(); document.fonts.ready.then(home); addEventListener('resize', home);
+
+/* films play while they are on the screen */
+const see = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (v.held) return; e.isIntersecting ? v.play().catch(() => { }) : v.pause() }), { threshold: .3 });
+$$('.film').forEach(f => { const v = $('video', f), b = document.createElement('button'); b.type = 'button'; b.innerHTML = '<svg class="no" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 2h4v14H3zM11 2h4v14h-4z"/></svg><svg class="go" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 1.500v15L16 9z"/></svg>'; f.append(b);
+  const say = () => { f.classList.toggle('off', v.paused); b.setAttribute('aria-label', v.paused ? 'Play the film' : 'Pause the film') }; v.onplay = v.onpause = say; say(); b.onclick = () => { v.held = !v.paused; v.paused ? v.play() : v.pause() }; if (!calm) see.observe(v) });
+
+/* the reader itself */
+const box = $('#stage');
+$('#load').onclick = () => {
+  if (location.protocol === 'file:') { location.href = 'index.html'; return } // opened from a folder: browsers do not let a page fetch the lesson
+  const f = document.createElement('iframe'); f.title = 'aha!pdf with a practice lesson open'; f.src = 'index.html?file=assets/sample-lesson.pdf'; box.replaceChildren(f); $('#try').classList.add('live');
+  f.onload = () => { const w = f.contentWindow; w.addEventListener('beforeunload', e => e.stopImmediatePropagation(), true); let n = 0; const t = setInterval(() => { if (w.document.querySelector('.page canvas')) { clearInterval(t); take('3') } else if (++n > 120) clearInterval(t) }, 250) };
+};
+function take(k) {
+  const w = $('iframe', box)?.contentWindow; if (!w) return; const key = (n, t = 'keydown') => w.document.body.dispatchEvent(new w.KeyboardEvent(t, { key: n, bubbles: true }));
+  if (k === 'next') { const o = w.document.querySelector('#pg'), was = o.value; key('ArrowRight'); setTimeout(() => { if (o.value === was) key('Home') }, 500); return }
+  key('v'); if (k === 'r') key('r'); else { key('p'); key('p', 'keyup'); key(k) } $$('[data-k]').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k)); w.focus();
+}
+if (location.protocol === 'file:') { $('#load').textContent = 'Open the reader'; $('#try .lead').textContent = 'Open the reader and drop sample-lesson.pdf on it (it is in the assets folder). Then read the labels on the shelf with the magnifying glass.' }
+$$('[data-k]').forEach(b => b.onclick = () => take(b.dataset.k));
+</script>
+</body>
+</html>
